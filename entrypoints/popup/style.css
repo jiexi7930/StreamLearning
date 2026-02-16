@@ -1,0 +1,351 @@
+:root {
+  --sl-bg: #ffffff;
+  --sl-text: #0f1419;
+  --sl-text-secondary: #536471;
+  --sl-border: #eff3f4;
+  --sl-accent: #1d9bf0;
+  --sl-accent-hover: #1a8cd8;
+  --sl-card-bg: #f7f9f9;
+  --sl-success: #00ba7c;
+  --sl-warning: #ffd400;
+  --sl-danger: #f4212e;
+  --sl-toggle-bg: #cfd9de;
+  --sl-toggle-active: #1d9bf0;
+}
+
+/* Explicit dark mode via data attribute */
+[data-theme="dark"] {
+  --sl-bg: #15202b;
+  --sl-text: #e7e9ea;
+  --sl-text-secondary: #8b98a5;
+  --sl-border: #38444d;
+  --sl-accent: #1d9bf0;
+  --sl-accent-hover: #1a8cd8;
+  --sl-card-bg: #1e2d3d;
+  --sl-toggle-bg: #38444d;
+  --sl-toggle-active: #1d9bf0;
+}
+
+/* Auto mode: follow system preference */
+@media (prefers-color-scheme: dark) {
+  [data-theme="auto"] {
+    --sl-bg: #15202b;
+    --sl-text: #e7e9ea;
+    --sl-text-secondary: #8b98a5;
+    --sl-border: #38444d;
+    --sl-accent: #1d9bf0;
+    --sl-accent-hover: #1a8cd8;
+    --sl-card-bg: #1e2d3d;
+    --sl-toggle-bg: #38444d;
+    --sl-toggle-active: #1d9bf0;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  color: var(--sl-text);
+  background: var(--sl-bg);
+}
+
+.sl-popup {
+  width: 360px;
+  min-height: 400px;
+  max-height: 600px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sl-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sl-text-secondary);
+}
+
+.sl-header {
+  padding: 12px 16px 0;
+  border-bottom: 1px solid var(--sl-border);
+}
+
+.sl-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.sl-tabs {
+  display: flex;
+  gap: 0;
+}
+
+.sl-tab {
+  flex: 1;
+  padding: 8px 16px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--sl-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sl-tab:hover {
+  color: var(--sl-text);
+  background: var(--sl-card-bg);
+}
+
+.sl-tab--active {
+  color: var(--sl-accent);
+  border-bottom-color: var(--sl-accent);
+}
+
+.sl-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+/* Settings styles */
+.sl-setting {
+  margin-bottom: 16px;
+}
+
+.sl-setting__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.sl-setting__name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.sl-setting__desc {
+  font-size: 12px;
+  color: var(--sl-text-secondary);
+  margin-bottom: 8px;
+}
+
+/* Toggle switch */
+.sl-toggle {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  cursor: pointer;
+}
+
+.sl-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.sl-toggle__track {
+  position: absolute;
+  inset: 0;
+  background: var(--sl-toggle-bg);
+  border-radius: 11px;
+  transition: background 0.2s;
+}
+
+.sl-toggle input:checked + .sl-toggle__track {
+  background: var(--sl-toggle-active);
+}
+
+.sl-toggle__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.2s;
+  pointer-events: none;
+}
+
+.sl-toggle input:checked ~ .sl-toggle__thumb {
+  transform: translateX(18px);
+}
+
+/* Select */
+.sl-select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--sl-border);
+  border-radius: 8px;
+  background: var(--sl-bg);
+  color: var(--sl-text);
+  font-size: 13px;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23536471' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.sl-select:focus {
+  outline: none;
+  border-color: var(--sl-accent);
+}
+
+/* Input */
+.sl-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--sl-border);
+  border-radius: 8px;
+  background: var(--sl-bg);
+  color: var(--sl-text);
+  font-size: 13px;
+}
+
+.sl-input:focus {
+  outline: none;
+  border-color: var(--sl-accent);
+}
+
+.sl-input::placeholder {
+  color: var(--sl-text-secondary);
+}
+
+/* Divider */
+.sl-divider {
+  border: none;
+  border-top: 1px solid var(--sl-border);
+  margin: 16px 0;
+}
+
+/* History */
+.sl-history-empty {
+  text-align: center;
+  color: var(--sl-text-secondary);
+  padding: 40px 20px;
+}
+
+.sl-history-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--sl-border);
+}
+
+.sl-history-item:last-child {
+  border-bottom: none;
+}
+
+.sl-history-item__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.sl-history-item__author {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--sl-text);
+  text-decoration: none;
+}
+
+.sl-history-item__author:hover {
+  text-decoration: underline;
+}
+
+.sl-history-item__date {
+  font-size: 12px;
+  color: var(--sl-text-secondary);
+}
+
+.sl-history-item__text {
+  font-size: 13px;
+  color: var(--sl-text-secondary);
+  line-height: 1.4;
+}
+
+.sl-history-item__link {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--sl-accent);
+  text-decoration: none;
+}
+
+.sl-history-item__link:hover {
+  text-decoration: underline;
+}
+
+/* Button */
+.sl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border: 1px solid var(--sl-border);
+  border-radius: 8px;
+  background: var(--sl-card-bg);
+  color: var(--sl-text);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sl-btn:hover {
+  background: var(--sl-border);
+}
+
+.sl-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sl-btn--sm {
+  padding: 4px 12px;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* Theme toggle group */
+.sl-theme-toggle {
+  display: flex;
+  border: 1px solid var(--sl-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.sl-theme-btn {
+  flex: 1;
+  padding: 6px 12px;
+  border: none;
+  background: var(--sl-bg);
+  color: var(--sl-text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sl-theme-btn:not(:last-child) {
+  border-right: 1px solid var(--sl-border);
+}
+
+.sl-theme-btn:hover {
+  background: var(--sl-card-bg);
+}
+
+.sl-theme-btn--active {
+  background: var(--sl-accent);
+  color: white;
+}
+
+.sl-theme-btn--active:hover {
+  background: var(--sl-accent-hover);
+}
